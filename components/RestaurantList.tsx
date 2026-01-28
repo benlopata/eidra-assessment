@@ -3,9 +3,11 @@ import RestaurantCard from './RestaurantCard';
 
 interface RestaurantListProps {
   restaurants: Restaurant[];
+  openStatuses: Record<string, boolean>;
+  priceRanges: Record<string, string>;
 }
 
-export default function RestaurantList({ restaurants }: RestaurantListProps) {
+export default function RestaurantList({ restaurants, openStatuses, priceRanges }: RestaurantListProps) {
   if (restaurants.length === 0) {
     return (
       <div className="text-center py-12 text-gray-500">
@@ -20,6 +22,8 @@ export default function RestaurantList({ restaurants }: RestaurantListProps) {
         <RestaurantCard
           key={restaurant.id}
           restaurant={restaurant}
+          isOpen={openStatuses[restaurant.id]}
+          priceRange={priceRanges[restaurant.price_range_id]}
         />
       ))}
     </div>

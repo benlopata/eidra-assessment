@@ -12,15 +12,13 @@ function formatAge(timestamp: number): string {
   return ageSec < 60 ? `${ageSec}s` : `${Math.floor(ageSec / 60)}m ${ageSec % 60}s`;
 }
 
-export function get<T>(key: string): T | null {
+export function get<T>(key: string, ttl?: number): T | null {
   const entry = cache.get(key);
   if (!entry) {
-
     return null;
   }
 
-  if (isExpired(entry)) {
-
+  if (isExpired(entry, ttl)) {
     return null;
   }
 

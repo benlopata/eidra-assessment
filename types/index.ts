@@ -18,3 +18,8 @@ export interface PriceRange {
   id: string;
   range: string;
 }
+
+export interface OpenStatus {
+  restaurant_id: string;
+  is_open: boolean;
+}
