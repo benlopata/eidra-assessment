@@ -54,7 +54,6 @@ export default function Home() {
       setRestaurants(restaurantsList);
       setFilters(filtersData.filters || filtersData);
 
-      // Fetch open statuses and price ranges in parallel
       const ids = restaurantsList.map((r) => r.id);
       const priceRangeIds = restaurantsList.map((r) => r.price_range_id);
 
